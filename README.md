@@ -45,7 +45,7 @@ services:
 - **Versions:** the installed version stays fixed unless you set `VERSION`. To upgrade, set `VERSION` to the new version (or `LATEST`) and restart. Never set an older version than the world was last played on, and back up `/data` before upgrading.
 (For non-vanilla versions, we define latest to be the last stable release for that launcher, which is likely to be behind the vanilla latest version)
 - **Console:** attach to the container (Portainer → Container → Attach) to run server commands such as `whitelist add <player>`.
-- **Java:** the image ships Java 25. If a future release needs newer Java, the server refuses to start with a clear message until the base image is updated.
+- **Java:** the image includes Java 25, 21 and 17, and picks the right one for the Minecraft version. Minecraft 1.17 and newer is supported.
 - **Data:** world, configs and logs live in `/data` (the host folder above).
 
 ## Development

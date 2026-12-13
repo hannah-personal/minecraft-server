@@ -12,12 +12,9 @@ if [ "${EULA:-}" != "TRUE" ]; then
 fi
 echo "eula=true" > eula.txt
 
-# --- Java version this image provides ---
-JAVA_HAVE=$(java -XshowSettings:properties -version 2>&1 \
-  | sed -n 's/.*java.specification.version = //p')
-
 . /scripts/common.sh
 
+# --- Install the chosen server type and set how to launch it ---
 case "$TYPE" in
   VANILLA)  . /scripts/vanilla.sh;  install_vanilla;  START_CMD="-jar server.jar" ;;
   FABRIC)   . /scripts/fabric.sh;   install_fabric;   START_CMD="-jar fabric-server.jar" ;;
@@ -27,5 +24,7 @@ case "$TYPE" in
   *) echo "Unknown TYPE: $TYPE (use VANILLA, PAPER, FABRIC, FORGE or NEOFORGE)"; exit 1 ;;
 esac
 
-echo "Starting $TYPE with ${MEMORY} memory"
-exec java -Xms"$MEMORY" -Xmx"$MEMORY" $START_CMD nogui
+# --- Launch with the Java picked during install ---
+JAVA=$(java_bin)
+echo "Starting $TYPE with ${MEMORY} memory ($JAVA)"
+exec "$JAVA" -Xms"$MEMORY" -Xmx"$MEMORY" $START_CMD nogui

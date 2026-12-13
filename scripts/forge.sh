@@ -36,14 +36,14 @@ install_forge() {
   fi
 
   VJSON=$(mojang_version_json "$WANTED")
-  check_java "$WANTED" "$VJSON"
+  select_java "$WANTED" "$VJSON"
 
   echo "Installing Forge $BUILD for Minecraft $WANTED..."
   clean_install
   URL="$FORGE_MAVEN/$WANTED-$BUILD/forge-$WANTED-$BUILD-installer.jar"
   SHA1=$(curl -fsSL "$URL.sha1")
   download "$URL" forge-installer.jar "$SHA1"
-  java -jar forge-installer.jar --installServer
+  "$(java_bin)" -jar forge-installer.jar --installServer
   rm -f forge-installer.jar forge-installer.jar.log installer.log
   echo "forge-$WANTED" > .installed
 }

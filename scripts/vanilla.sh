@@ -15,12 +15,12 @@ install_vanilla() {
   fi
 
   VJSON=$(mojang_version_json "$WANTED")
-  check_java "$WANTED" "$VJSON"
+  select_java "$WANTED" "$VJSON"
 
   echo "Installing Vanilla $WANTED..."
   clean_install
-  URL=$(echo "$VJSON" | jq -r '.downloads.server.url')
-  SHA1=$(echo "$VJSON" | jq -r '.downloads.server.sha1')
+  URL=$(printf '%s' "$VJSON" | jq -r '.downloads.server.url')
+  SHA1=$(printf '%s' "$VJSON" | jq -r '.downloads.server.sha1')
   download "$URL" server.jar "$SHA1"
   echo "vanilla-$WANTED" > .installed
 }

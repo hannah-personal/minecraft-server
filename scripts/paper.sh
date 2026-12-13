@@ -41,7 +41,7 @@ install_paper() {
   fi
 
   VJSON=$(mojang_version_json "$WANTED")
-  check_java "$WANTED" "$VJSON"
+  select_java "$WANTED" "$VJSON"
 
   echo "Installing Paper for Minecraft $WANTED..."
   clean_install

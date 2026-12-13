@@ -10,10 +10,10 @@ install_fabric() {
   WANTED="${VERSION:-LATEST}"
   if [ "$WANTED" = "LATEST" ]; then
     # Newest stable Minecraft version Fabric supports
-    WANTED=$(echo "$GAMES" | jq -r '[.[] | select(.stable)][0].version')
+    WANTED=$(printf '%s' "$GAMES" | jq -r '[.[] | select(.stable)][0].version')
   fi
 
-  if ! echo "$GAMES" | jq -e --arg v "$WANTED" 'any(.[]; .version == $v)' >/dev/null; then
+  if ! printf '%s' "$GAMES" | jq -e --arg v "$WANTED" 'any(.[]; .version == $v)' >/dev/null; then
     echo "Fabric does not support Minecraft $WANTED"
     exit 1
   fi
@@ -24,7 +24,7 @@ install_fabric() {
   fi
 
   VJSON=$(mojang_version_json "$WANTED")
-  check_java "$WANTED" "$VJSON"
+  select_java "$WANTED" "$VJSON"
 
   LOADER=$(curl -fsSL "$FABRIC_META/loader" | jq -r '[.[] | select(.stable)][0].version')
   INSTALLER=$(curl -fsSL "$FABRIC_META/installer" | jq -r '[.[] | select(.stable)][0].version')

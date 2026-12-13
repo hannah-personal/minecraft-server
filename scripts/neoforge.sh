@@ -1,9 +1,12 @@
 NEOFORGE_MAVEN="https://maven.neoforged.net"
 NEOFORGE_VERSIONS="$NEOFORGE_MAVEN/api/maven/versions/releases/net/neoforged/neoforge"
 
-# NeoForge builds are numbered after Minecraft: 26.3 -> 26.3.0.x, 26.1.2 -> 26.1.2.x
+# NeoForge builds are numbered after Minecraft:
+#   26.3 -> 26.3.0.x    26.1.2 -> 26.1.2.x    1.21.1 -> 21.1.x    1.21 -> 21.0.x
 neoforge_prefix() {
   case "$1" in
+    1.*.*) echo "${1#1.}." ;;
+    1.*)   echo "${1#1.}.0." ;;
     *.*.*) echo "$1." ;;
     *)     echo "$1.0." ;;
   esac
@@ -44,14 +47,14 @@ install_neoforge() {
   fi
 
   VJSON=$(mojang_version_json "$WANTED")
-  check_java "$WANTED" "$VJSON"
+  select_java "$WANTED" "$VJSON"
 
   echo "Installing NeoForge $NF for Minecraft $WANTED..."
   clean_install
   URL="$NEOFORGE_MAVEN/releases/net/neoforged/neoforge/$NF/neoforge-$NF-installer.jar"
   SHA1=$(curl -fsSL "$URL.sha1")
   download "$URL" neoforge-installer.jar "$SHA1"
-  java -jar neoforge-installer.jar --installServer
+  "$(java_bin)" -jar neoforge-installer.jar --installServer
   rm -f neoforge-installer.jar neoforge-installer.jar.log installer.log
   echo "neoforge-$WANTED" > .installed
 }
