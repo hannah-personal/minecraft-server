@@ -21,7 +21,8 @@ case "$TYPE" in
   NEOFORGE) . /scripts/neoforge.sh; install_neoforge; START_CMD="@user_jvm_args.txt @$(neoforge_args)" ;;
   PAPER)    . /scripts/paper.sh;    install_paper;    START_CMD="-jar paper.jar" ;;
   FORGE)    . /scripts/forge.sh;    install_forge;    START_CMD="@user_jvm_args.txt @$(forge_args)" ;;
-  *) echo "Unknown TYPE: $TYPE (use VANILLA, PAPER, FABRIC, FORGE or NEOFORGE)"; exit 1 ;;
+  MODRINTH) . /scripts/fabric.sh; . /scripts/modrinth.sh; install_modrinth; START_CMD="-jar fabric-server.jar" ;;
+  *) echo "Unknown TYPE: $TYPE (use VANILLA, PAPER, FABRIC, FORGE, NEOFORGE or MODRINTH)"; exit 1 ;;
 esac
 
 # --- Launch with the Java picked during install ---

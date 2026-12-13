@@ -26,7 +26,11 @@ install_fabric() {
   VJSON=$(mojang_version_json "$WANTED")
   select_java "$WANTED" "$VJSON"
 
-  LOADER=$(curl -fsSL "$FABRIC_META/loader" | jq -r '[.[] | select(.stable)][0].version')
+  # Modpacks set LOADER_VERSION; otherwise use the newest stable loader
+  LOADER="${LOADER_VERSION:-}"
+  if [ -z "$LOADER" ]; then
+    LOADER=$(curl -fsSL "$FABRIC_META/loader" | jq -r '[.[] | select(.stable)][0].version')
+  fi
   INSTALLER=$(curl -fsSL "$FABRIC_META/installer" | jq -r '[.[] | select(.stable)][0].version')
 
   echo "Installing Fabric for Minecraft $WANTED (loader $LOADER)..."

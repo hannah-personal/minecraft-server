@@ -7,9 +7,10 @@ installed_version() {
   sed -n "s/^$1-//p" .installed 2>/dev/null || true
 }
 
-# True when VERSION is unset and this type is already installed
+# True when this type is installed and VERSION is unset or already matches
 keep_installed() {
-  [ -z "${VERSION:-}" ] && [ -n "$(installed_version "$1")" ]
+  CURRENT=$(installed_version "$1")
+  [ -n "$CURRENT" ] && { [ -z "${VERSION:-}" ] || [ "$VERSION" = "$CURRENT" ]; }
 }
 
 # Print Mojang's metadata JSON for a Minecraft version
@@ -46,7 +47,7 @@ java_bin() {
 # download URL DEST [HASH]: download, verify SHA-1 or SHA-256 if given, then move into place
 download() {
   HASH="${3:-}"
-  curl -fsSL -o "$2.tmp" "$1"
+  curl -fsSL -g --retry 3 -o "$2.tmp" "$1"
   case "${#HASH}" in
     0)  ;;
     40) echo "$HASH  $2.tmp" | sha1sum -c - ;;

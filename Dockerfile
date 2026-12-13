@@ -1,6 +1,6 @@
 FROM eclipse-temurin:25-jre
 RUN apt-get update \
- && apt-get install -y --no-install-recommends curl jq \
+ && apt-get install -y --no-install-recommends curl jq unzip \
  && rm -rf /var/lib/apt/lists/*
 # Java 25 comes from the base image; add 21 and 17 for older Minecraft versions
 COPY --from=eclipse-temurin:21-jre /opt/java/openjdk /opt/java/21
