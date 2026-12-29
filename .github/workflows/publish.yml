@@ -1,0 +1,16 @@
+name: Build and publish
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    uses: hannah-personal/shared-workflows/.github/workflows/docker-publish.yml@v1
+    with:
+      image: minecraft
